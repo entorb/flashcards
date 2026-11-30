@@ -14,13 +14,13 @@
     "test:cov": "vitest --watch=false --silent=passed-only --coverage"
   },
   "devDependencies": {
-    "fast-check": "^4.10.2"
+    "fast-check": "^4.11.0"
   },
   "dependencies": {
     "@flashcards/shared": "workspace:*",
     "@quasar/extras": "^2.1.0",
-    "quasar": "^2.35.2",
-    "vue": "^3.5.45",
-    "vue-router": "^5.4.0"
+    "quasar": "^2.35.6",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.1"
   }
 }
