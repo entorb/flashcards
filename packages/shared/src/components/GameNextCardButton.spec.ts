@@ -77,13 +77,12 @@ describe("GameNextCardButton", () => {
   })
 
   it("emits disabledChange(false) on unmount while disabled", () => {
+    const onDisabledChange = vi.fn()
     const wrapper = mount(GameNextCardButton, {
-      props: { answerStatus: "incorrect" },
+      props: { answerStatus: "incorrect", onDisabledChange },
       ...mountOptions,
     })
     wrapper.unmount()
-    const emitted = wrapper.emitted("disabledChange")
-    const lastEmit = emitted?.[emitted.length - 1]
-    expect(lastEmit).toEqual([false])
+    expect(onDisabledChange).toHaveBeenLastCalledWith(false)
   })
 })
