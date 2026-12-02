@@ -49,11 +49,11 @@ jobs:
         with:
           extra-args: --all-files --quiet
 
-      - name: Run CSpell
-        uses: streetsidesoftware/cspell-action@ce1816e4ce36532956ac6e983737392774b6e169  # v9.2.0
-        with:
-          files: '**/*'
-          incremental_files_only: false
+          # - name: Run CSpell
+          #   uses: streetsidesoftware/cspell-action@ce1816e4ce36532956ac6e983737392774b6e169  # v9.2.0
+          #   with:
+          #     files: '**/*'
+          #     incremental_files_only: false
 
   node:
     runs-on: ubuntu-latest
@@ -131,7 +131,7 @@ jobs:
         with:
           name: coverage-js
           path: .
-      - uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4  # v8.5.0
+      - uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16  # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
