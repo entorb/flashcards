@@ -1,12 +1,9 @@
 import * as fc from "fast-check"
-import { beforeEach, describe, expect, it, vi } from "vitest"
-import { PROD_HOSTNAME, STATS_PENDING_STORAGE_KEY } from "../constants.ts"
+import { describe, expect, it } from "vitest"
 import {
   calculateDailyBonuses,
   formatDate,
   getFocusText,
-  helperStatsDataRead,
-  helperStatsDataWrite,
   levenshteinDistance,
   polyfillScreenOrientation,
   roundTime,
@@ -175,141 +172,6 @@ describe("roundTime", () => {
   it("handles large values", () => {
     expect(roundTime(999.99)).toBe(1000)
     expect(roundTime(100.05)).toBe(100.1)
-  })
-})
-
-describe("helperStatsDataRead", () => {
-  beforeEach(() => {
-    vi.restoreAllMocks()
-  })
-
-  it("returns accesscounts from successful response", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: vi.fn().mockResolvedValue({ accesscounts: 42 }),
-      }),
-    )
-    const result = await helperStatsDataRead("1x1")
-    expect(result).toBe(42)
-  })
-
-  it("returns 0 when response is not ok", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: false,
-        json: vi.fn(),
-      }),
-    )
-    const result = await helperStatsDataRead("1x1")
-    expect(result).toBe(0)
-  })
-
-  it("returns 0 when accesscounts is missing from response", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: vi.fn().mockResolvedValue({ other: "data" }),
-      }),
-    )
-    const result = await helperStatsDataRead("1x1")
-    expect(result).toBe(0)
-  })
-
-  it("returns 0 when accesscounts is negative", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: vi.fn().mockResolvedValue({ accesscounts: -1 }),
-      }),
-    )
-    const result = await helperStatsDataRead("1x1")
-    expect(result).toBe(0)
-  })
-
-  it("returns 0 when fetch throws", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network error")))
-    const result = await helperStatsDataRead("1x1")
-    expect(result).toBe(0)
-  })
-})
-
-describe("helperStatsDataWrite", () => {
-  beforeEach(() => {
-    vi.restoreAllMocks()
-    globalThis.localStorage.removeItem(STATS_PENDING_STORAGE_KEY)
-    vi.stubGlobal("location", { hostname: PROD_HOSTNAME })
-  })
-
-  it("calls fetch with correct URL", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
-    vi.stubGlobal("fetch", fetchMock)
-    await helperStatsDataWrite("voc")
-    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("voc"))
-  })
-
-  it("does not throw when fetch fails", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network error")))
-    await expect(helperStatsDataWrite("lwk")).resolves.toBeUndefined()
-  })
-
-  it("caches a pending count in localStorage when offline", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")))
-    await helperStatsDataWrite("voc")
-    const pending = JSON.parse(globalThis.localStorage.getItem(STATS_PENDING_STORAGE_KEY) ?? "{}")
-    expect(pending).toEqual({ voc: 1 })
-  })
-
-  it("increments the pending count on repeated offline calls", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")))
-    await helperStatsDataWrite("voc")
-    await helperStatsDataWrite("voc")
-    await helperStatsDataWrite("1x1")
-    const pending = JSON.parse(globalThis.localStorage.getItem(STATS_PENDING_STORAGE_KEY) ?? "{}")
-    expect(pending).toEqual({ voc: 2, "1x1": 1 })
-  })
-
-  it("flushes pending writes when back online", async () => {
-    // Simulate 2 offline writes
-    globalThis.localStorage.setItem(STATS_PENDING_STORAGE_KEY, JSON.stringify({ voc: 2 }))
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true })
-    vi.stubGlobal("fetch", fetchMock)
-
-    await helperStatsDataWrite("1x1")
-
-    // 1 for the current call + 2 for the cached voc writes = 3
-    expect(fetchMock).toHaveBeenCalledTimes(3)
-    expect(globalThis.localStorage.getItem(STATS_PENDING_STORAGE_KEY)).toBeNull()
-  })
-
-  it("keeps remaining pending writes if flush partially fails", async () => {
-    globalThis.localStorage.setItem(STATS_PENDING_STORAGE_KEY, JSON.stringify({ voc: 3 }))
-    let callCount = 0
-    const fetchMock = vi.fn().mockImplementation(() => {
-      callCount++
-      // First call (current write) succeeds, first flush succeeds, second flush fails
-      if (callCount <= 2) return { ok: true }
-      throw new Error("offline again")
-    })
-    vi.stubGlobal("fetch", fetchMock)
-
-    await helperStatsDataWrite("1x1")
-
-    const pending = JSON.parse(globalThis.localStorage.getItem(STATS_PENDING_STORAGE_KEY) ?? "{}")
-    expect(pending).toEqual({ voc: 2 })
-  })
-
-  it("clears localStorage key when all pending writes are flushed", async () => {
-    globalThis.localStorage.setItem(STATS_PENDING_STORAGE_KEY, JSON.stringify({ voc: 1 }))
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true }))
-
-    await helperStatsDataWrite("1x1")
-
-    expect(globalThis.localStorage.getItem(STATS_PENDING_STORAGE_KEY)).toBeNull()
   })
 })
 

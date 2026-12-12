@@ -1,5 +1,5 @@
 import { registerSW } from "virtual:pwa-register"
-import { polyfillScreenOrientation, TEXT_DE } from "@flashcards/shared"
+import { polyfillScreenOrientation, statsFlush, TEXT_DE } from "@flashcards/shared"
 import { Dialog, Notify, Quasar } from "quasar"
 import { createApp } from "vue"
 
@@ -18,6 +18,7 @@ const app = createApp(App)
 // - Components are auto-imported by Vue based on template usage
 // - This significantly reduces bundle size through tree-shaking
 polyfillScreenOrientation()
+void statsFlush()
 app.use(Quasar, {
   plugins: {
     Dialog,

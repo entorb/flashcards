@@ -7,7 +7,7 @@ vi.mock("@flashcards/shared", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@flashcards/shared")>()
   return {
     ...actual,
-    helperStatsDataWrite: vi.fn(async () => undefined),
+    statsWrite: vi.fn(async () => undefined),
   }
 })
 

@@ -3,13 +3,13 @@ import { mount } from "@vue/test-utils"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import HomePageLayout from "./HomePageLayout.vue"
 
-const { mockHelperStatsDataRead } = vi.hoisted(() => ({
-  mockHelperStatsDataRead: vi.fn(),
+const { mockStatsRead } = vi.hoisted(() => ({
+  mockStatsRead: vi.fn(),
 }))
 
-vi.mock("../utils/helper", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../utils/helper")>()
-  return { ...actual, helperStatsDataRead: mockHelperStatsDataRead }
+vi.mock("../utils/stats", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../utils/stats")>()
+  return { ...actual, statsRead: mockStatsRead }
 })
 
 const defaultStats = { gamesPlayed: 5, points: 100, correctAnswers: 20 }
@@ -29,7 +29,7 @@ const mountOptions = {
 
 describe("HomePageLayout", () => {
   beforeEach(() => {
-    mockHelperStatsDataRead.mockResolvedValue(0)
+    mockStatsRead.mockResolvedValue(null)
     vi.clearAllMocks()
   })
 

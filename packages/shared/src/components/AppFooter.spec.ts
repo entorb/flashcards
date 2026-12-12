@@ -3,15 +3,15 @@ import { mount } from "@vue/test-utils"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import AppFooter from "./AppFooter.vue"
 
-const { mockHelperStatsDataRead } = vi.hoisted(() => ({
-  mockHelperStatsDataRead: vi.fn(),
+const { mockStatsRead } = vi.hoisted(() => ({
+  mockStatsRead: vi.fn(),
 }))
 
-vi.mock("../utils/helper", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../utils/helper")>()
+vi.mock("../utils/stats", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../utils/stats")>()
   return {
     ...actual,
-    helperStatsDataRead: mockHelperStatsDataRead,
+    statsRead: mockStatsRead,
   }
 })
 
@@ -29,7 +29,7 @@ describe("AppFooter", () => {
   })
 
   it("mounts with basePath prop without errors", async () => {
-    mockHelperStatsDataRead.mockResolvedValue(0)
+    mockStatsRead.mockResolvedValue(null)
     const wrapper = mount(AppFooter, {
       props: { basePath: "/1x1/" },
       ...mountOptions,
@@ -38,8 +38,8 @@ describe("AppFooter", () => {
     expect(wrapper.exists()).toBe(true)
   })
 
-  it("stats div is hidden when helperStatsDataRead returns 0", async () => {
-    mockHelperStatsDataRead.mockResolvedValue(0)
+  it("stats div is hidden when statsRead returns null", async () => {
+    mockStatsRead.mockResolvedValue(null)
     const wrapper = mount(AppFooter, {
       props: { basePath: "/1x1/" },
       ...mountOptions,
@@ -50,8 +50,8 @@ describe("AppFooter", () => {
     expect(wrapper.text()).not.toContain("Spiele gespielt")
   })
 
-  it("stats div is visible when helperStatsDataRead returns 1000", async () => {
-    mockHelperStatsDataRead.mockResolvedValue(1000)
+  it("stats div is visible when statsRead returns 1000 games", async () => {
+    mockStatsRead.mockResolvedValue({ accesscounts: 1000, accesscounts7: 0, firstaccess: "" })
     const wrapper = mount(AppFooter, {
       props: { basePath: "/1x1/" },
       ...mountOptions,
@@ -62,7 +62,7 @@ describe("AppFooter", () => {
   })
 
   it("contact link href contains basePath", async () => {
-    mockHelperStatsDataRead.mockResolvedValue(0)
+    mockStatsRead.mockResolvedValue(null)
     const wrapper = mount(AppFooter, {
       props: { basePath: "/voc/" },
       ...mountOptions,
@@ -74,7 +74,7 @@ describe("AppFooter", () => {
   })
 
   it("renders Home, Disclaimer and GitHub links", async () => {
-    mockHelperStatsDataRead.mockResolvedValue(0)
+    mockStatsRead.mockResolvedValue(null)
     const wrapper = mount(AppFooter, {
       props: { basePath: "/1x1/" },
       ...mountOptions,

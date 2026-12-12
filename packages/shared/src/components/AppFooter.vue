@@ -4,7 +4,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue"
 
 import { SHARE_URL } from "../constants.ts"
 import { TEXT_DE } from "../text-de.ts"
-import { helperStatsDataRead } from "../utils/helper.ts"
+import { statsRead } from "../utils/stats.ts"
 
 interface Props {
   basePath: string
@@ -19,7 +19,7 @@ const shareButtonTimeout = ref<ReturnType<typeof setTimeout> | null>(null)
 
 onMounted(async () => {
   // Fetch total games played by all users from database
-  numTotalGamesPlayedByAll.value = await helperStatsDataRead(props.basePath)
+  numTotalGamesPlayedByAll.value = (await statsRead(props.basePath))?.accesscounts ?? 0
 })
 
 onBeforeUnmount(() => {

@@ -5,24 +5,9 @@
 import type { CardLevel } from "./types.ts"
 
 /**
- * localStorage key for caching pending stats writes when offline
- */
-export const STATS_PENDING_STORAGE_KEY = "fc-stats-pending"
-
-/**
- * Hostname for production environment, to ensure stats are only recorded in production
- */
-export const PROD_HOSTNAME = "entorb.net"
-
-/**
  * Share app via footer URL
  */
 export const SHARE_URL = "https://entorb.net/flashcards/"
-
-/**
- * Web stats API endpoint for reading/writing access counts
- */
-export const WEB_STATS_URL = "https://entorb.net/web-stats-json.php"
 
 // --- Game Difficulty Levels ---
 

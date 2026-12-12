@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { helperStatsDataWrite, TEXT_DE } from "@flashcards/shared"
+import { statsWrite, TEXT_DE } from "@flashcards/shared"
 import { AppFooter, HomePwaInstallInfo } from "@flashcards/shared/components"
 import { ref } from "vue"
 
@@ -22,7 +22,7 @@ async function handleStart() {
   store.startSession(totalTasks.value)
 
   // Write stats to database
-  await helperStatsDataWrite(BASE_PATH)
+  await statsWrite(BASE_PATH)
 }
 </script>
 

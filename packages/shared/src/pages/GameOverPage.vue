@@ -7,7 +7,7 @@ import {
   calculateDailyBonuses,
   type DailyBonusConfig,
   type GameResult,
-  helperStatsDataWrite,
+  statsWrite,
 } from "../index.ts"
 import { TEXT_DE } from "../text-de.ts"
 
@@ -137,7 +137,7 @@ onMounted(async () => {
 
   globalThis.addEventListener("keydown", handleKeyDown)
   // Update usage stats in DB
-  await helperStatsDataWrite(props.basePath)
+  await statsWrite(props.basePath)
 })
 
 onUnmounted(() => {

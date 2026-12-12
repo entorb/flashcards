@@ -8,13 +8,12 @@ import type { BaseGameHistory, DailyBonusConfig, GameResult } from "../types.ts"
 import { calculateDailyBonuses } from "../utils/helper.ts"
 import GameOverPage from "./GameOverPage.vue"
 
-// Mock helperStatsDataWrite so it doesn't make real network calls
-vi.mock("../utils/helper", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../utils/helper")>()
+// Mock statsWrite so it doesn't make real network calls
+vi.mock("../utils/stats", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../utils/stats")>()
   return {
     ...actual,
-    helperStatsDataWrite: vi.fn(async () => Promise.resolve()),
-    calculateDailyBonuses: actual.calculateDailyBonuses,
+    statsWrite: vi.fn(async () => Promise.resolve()),
   }
 })
 
@@ -23,7 +22,7 @@ vi.mock("../index", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../index")>()
   return {
     ...actual,
-    helperStatsDataWrite: vi.fn(async () => Promise.resolve()),
+    statsWrite: vi.fn(async () => Promise.resolve()),
   }
 })
 
