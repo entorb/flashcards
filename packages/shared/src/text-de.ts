@@ -135,10 +135,10 @@ export const TEXT_DE = {
     pwa: {
       install: {
         title: "Als App installieren",
-        android: "Android:",
-        androidInstructions: 'Menü (3 Punkte) → "Zum Startbildschirm hinzufügen"',
-        iPhone: "iPhone:",
-        iPhoneInstructions: 'Teilen-Symbol → "Zum Home-Bildschirm"',
+        android: 'Chrome-Menü (3 Punkte) → "Zum Startbildschirm hinzufügen"',
+        ios: 'Safari Teilen-Symbol → "Zum Home-Bildschirm"',
+        mac: 'Safari → Ablage → "Zum Dock hinzufügen"',
+        desktop: "Chrome oder Edge → Installieren-Symbol in der Adressleiste",
       },
       update: {
         confirmMessage: "Neue Version verfügbar. Neu laden?",

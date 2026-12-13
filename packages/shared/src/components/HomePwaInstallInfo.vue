@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue"
 
 import { TEXT_DE } from "../text-de.ts"
+import { installPlatform } from "../utils/helper.ts"
 
 const isPwaInstalled = ref(false)
 
@@ -34,16 +35,7 @@ onMounted(() => {
           {{ TEXT_DE.shared.pwa.install.title }}
         </div>
       </div>
-      <div>
-        <div class="q-mb-xs">
-          <strong>{{ TEXT_DE.shared.pwa.install.android }}</strong>
-          {{ TEXT_DE.shared.pwa.install.androidInstructions }}
-        </div>
-        <div>
-          <strong>{{ TEXT_DE.shared.pwa.install.iPhone }}</strong>
-          {{ TEXT_DE.shared.pwa.install.iPhoneInstructions }}
-        </div>
-      </div>
+      <div>{{ TEXT_DE.shared.pwa.install[installPlatform()] }}</div>
     </q-card-section>
   </q-card>
 </template>
