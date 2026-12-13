@@ -45,6 +45,7 @@ erstellen
 erstes
 falsch
 falsche
+firstaccess
 focusable
 fokus
 freut
@@ -147,6 +148,7 @@ schwache
 schätze
 schätzer
 seinem
+selfcheck
 setze
 setzt
 shfmt
